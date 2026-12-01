@@ -16,16 +16,16 @@
     .intro { max-width: 690px; margin: 13px 0 22px; }
     .animation { margin: 0 0 24px; }
     .animation-window { position: relative; isolation: isolate; width: 100%; height: min(72vh, 650px); min-height: 450px; overflow: hidden; border: 2px solid #187597; border-radius: 12px; background: #061a30; box-shadow: 0 0 16px #00bdff38, 0 8px 22px #06243f26; }
-    .animation-window iframe { position: absolute; inset: 0 auto auto 0; width: 1280px; height: 930px; border: 0; transform: scale(.75) translate(-301px, -159px); transform-origin: top left; filter: hue-rotate(164deg) saturate(1.35) contrast(1.08); }
+    .animation-window iframe { position: absolute; inset: 0 auto auto 0; width: 1280px; height: 930px; border: 0; transform: scale(.99) translate(-301px, -159px); transform-origin: top left; filter: hue-rotate(164deg) saturate(1.35) contrast(1.08); }
     .animation-window::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: rgba(0, 26, 54, .72); mix-blend-mode: screen; }
     section { max-width: 760px; padding-top: 20px; border-top: 1px solid var(--line); }
     section p { margin: 0 0 12px; }
     @media (max-width: 700px) {
       main { width: calc(100% - 24px); padding-top: 22px; }
       .animation-window { height: min(72vh, 500px); min-height: 390px; }
-      .animation-window iframe { transform: scale(.60) translate(-301px, -159px); }
+      .animation-window iframe { transform: scale(.55) translate(-301px, -159px); }
     }
-    @media (max-width: 350px) { .animation-window { min-height: 350px; } .animation-window iframe { transform: scale(.52) translate(-301px, -159px); } }
+    @media (max-width: 350px) { .animation-window { min-height: 350px; } .animation-window iframe { transform: scale(.33) translate(-301px, -159px); } }
   </style>
 </head>
 <body>
