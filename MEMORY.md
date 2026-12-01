@@ -1,0 +1,5 @@
+2026-12-01 | Initialized the append-only ledger because testing fetching had no MEMORY.md; confirmed branch main, origin fetch-testing, and matching local/remote baseline 271ef90.
+2026-12-01 | Added root index.html as a lesson slider with chapter navigation, search, previous/next controls, progress, and keyboard arrows; corrected the manifest from one Hashing group to 14 chapters and 86 existing lesson pages.
+2026-12-01 | Corrected the displayed chapter label in 85 lesson pages; preserved the custom hash-map-live-preview.html page unchanged.
+2026-12-01 | Verification passed: 86 unique page paths exist, all 14 chapters are represented, inline JavaScript syntax is valid, and DOM interaction checks passed for selection, arrows, search, and empty results. The first harness run used an incorrect mock key; fixed and reran successfully. git diff --check reported no whitespace issues; Git emitted LF-to-CRLF notices.
+2026-12-01 | Vercel CLI is absent. The existing Codex in-app browser showed Vercel login; closed the temporary tab without creating a profile or touching Chrome. Deployment may be triggered by pushing to the connected repository; result pending.
