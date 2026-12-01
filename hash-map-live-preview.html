@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HashMap (Hash Table) · College Learning Note</title>
+  <style>
+    :root { color-scheme: light; --green: #145b3d; --deep: #123b2a; --soft: #3c7055; --line: #c4dec9; --paper: #f7fcf8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #edf6ef; color: var(--deep); font: 16px/1.7 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 32px 0 56px; }
+    header { text-align: right; }
+    .eyebrow { margin: 0; color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { margin: 2px 0 0; color: var(--green); font-size: clamp(27px, 4vw, 42px); letter-spacing: -.045em; line-height: 1.15; }
+    .intro { max-width: 750px; margin: 18px 0 22px auto; color: var(--deep); text-align: right; }
+    hr { height: 1px; margin: 25px 0; border: 0; background: var(--line); }
+    h2 { margin: 0 0 12px; color: var(--green); font-size: 23px; letter-spacing: -.025em; }
+    p { margin: 0 0 15px; }
+    strong { color: var(--green); }
+    code { padding: 1px 4px; border-radius: 4px; background: #dcefe1; color: #0f5134; font: .93em ui-monospace, SFMono-Regular, Consolas, monospace; }
+    ol, ul { margin: 0 0 18px; padding-left: 26px; }
+    li { margin: 0 0 11px; padding-left: 4px; }
+    li::marker { color: var(--green); font-weight: 800; }
+    .animation { float: right; width: 410px; margin: 5px 0 20px 30px; }
+    .animation-window { position: relative; isolation: isolate; width: 100%; height: 565px; overflow: hidden; border: 2px solid #187597; border-radius: 10px; background: #061a30; box-shadow: 0 0 16px #00bdff38, 0 8px 22px #06243f26; }
+    .animation-window iframe { position: absolute; top: 0; left: 0; z-index: 0; width: 1280px; height: 930px; border: 0; transform: scale(.75) translate(-301px, -159px); transform-origin: top left; filter: hue-rotate(164deg) saturate(1.35) contrast(1.08); }
+    .hash-side-masks { transform: scale(.75) translate(-301px, -159px); }
+    .animation-window::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: rgba(0, 26, 54, .72); mix-blend-mode: screen; }
+    .hash-side-masks { position: absolute; inset: 0 auto auto 0; z-index: 2; width: 1280px; height: 930px; pointer-events: none; transform-origin: top left; }
+    .hash-side-masks::before, .hash-side-masks::after { content: ""; position: absolute; inset: 0; background: #092e50; }
+    /* Coordinates are relative to the live iframe's 1280 × 930 viewport. */
+    .hash-side-masks::before { clip-path: polygon(709px 588px, 802px 546px, 802px 569px, 799px 573px, 714px 612px, 709px 612px); }
+    .hash-side-masks::after { clip-path: polygon(520px 612px, 585px 582px, 585px 600px, 582px 603px, 525px 630px, 520px 630px); }
+    figcaption { margin-top: 7px; color: var(--soft); font-size: 12px; line-height: 1.4; text-align: center; }
+    .after-animation { clear: both; }
+    .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+    table { width: 100%; border-collapse: collapse; min-width: 640px; text-align: left; }
+    th, td { padding: 11px 13px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: var(--green); color: #fff; font-size: 13px; }
+    td { font-size: 14px; }
+    tr:last-child td { border-bottom: 0; }
+    tbody tr:nth-child(even) { background: #eaf5ec; }
+    .open-link { color: var(--green); font-size: 13px; font-weight: 700; }
+    @media (max-width: 700px) {
+      main { width: min(100% - 24px, 560px); padding-top: 22px; }
+      header, .intro { text-align: left; }
+      h1 { font-size: 29px; }
+      .animation { float: none; width: 326px; max-width: 100%; margin: 20px auto 24px; }
+      .animation-window { width: 326px; max-width: 100%; height: 453px; }
+      .animation-window iframe, .hash-side-masks { transform: scale(.60) translate(-301px, -159px); }
+    }
+    @media (max-width: 350px) {
+      .animation { width: 282px; }
+      .animation-window { width: 282px; height: 393px; }
+      .animation-window iframe, .hash-side-masks { transform: scale(.52) translate(-301px, -159px); }
+    }
+  </style>
+</head>
+<body>
+<main>
+    <header>
+      <p class="eyebrow">Data structures · Visual guide</p>
+      <h1>HashMap (Hash Table)</h1>
+    </header>
+    <p class="intro">A <strong>HashMap</strong> is a data structure that stores data in <strong>key-value pairs</strong> for fast retrieval. It uses a hash function to map keys to specific indexes in an underlying array, allowing near-instant access to values.</p>
+    <hr>
+    <figure class="animation">
+      <div class="animation-window">
+        <iframe src="https://byte-sized-algorithms.vercel.app/#/hash-tables/1" title="Live Hash Tables animation and stage controls" loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <div class="hash-side-masks" aria-hidden="true"></div>
+      </div>
+      <figcaption>Use the numbered buttons below the table to change stages. The arrows show more stages.</figcaption>
+    </figure>
+    <section aria-labelledby="how-title">
+      <h2 id="how-title">How It Works</h2>
+      <ol>
+        <li><strong>Hashing:</strong> You pass a key (like <code>"apple"</code>) into a <strong>hash function</strong>, which converts it into an integer called a hash code.</li>
+        <li><strong>Indexing:</strong> The hash code is mapped to a valid index in an internal array (often using the modulo operator: <code>index = hash_code % array_size</code>).</li>
+        <li><strong>Storage:</strong> The key-value pair is stored in the "bucket" at that calculated index.</li>
+        <li><strong>Retrieval:</strong> When you look up <code>"apple"</code>, the HashMap runs the exact same math to jump straight to the right bucket without searching the whole structure.</li>
+      </ol>
+    </section>
+    <section class="after-animation" aria-labelledby="collision-title">
+      <hr>
+      <h2 id="collision-title">Handling Collisions</h2>
+      <p>A <strong>collision</strong> happens when two different keys produce the same array index. HashMaps handle this in two main ways:</p>
+      <ul>
+        <li><strong>Separate Chaining:</strong> Each array index points to a linked list (or balanced tree) of entries. If multiple keys land on the same index, they are simply appended to that list.</li>
+        <li><strong>Open Addressing:</strong> If a bucket is already full, the HashMap probes (searches) for the next open slot in the array using a set sequence.</li>
+      </ul>
+    </section>
+    <section aria-labelledby="complexity-title">
+      <hr>
+      <h2 id="complexity-title">Time &amp; Space Complexity</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Operation</th><th>Average Case</th><th>Worst Case</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Insert</td><td>O(1)</td><td>O(n)</td><td>Worst case happens if all keys collide into one bucket.</td></tr>
+            <tr><td>Search / Lookup</td><td>O(1)</td><td>O(n)</td><td>Depends on a good hash function and load factor.</td></tr>
+            <tr><td>Delete</td><td>O(1)</td><td>O(n)</td><td>Fast once the bucket index is calculated.</td></tr>
+            <tr><td>Space</td><td>O(n)</td><td>O(n)</td><td>Scales linearly with the number of stored entries.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="concepts-title">
+      <hr>
+      <h2 id="concepts-title">Key Concepts to Know</h2>
+      <ul>
+        <li><strong>Load Factor:</strong> The ratio of stored items to the total number of buckets (items / buckets). Once it passes a threshold (usually <code>0.75</code>), the HashMap resizes.</li>
+        <li><strong>Rehashing:</strong> When a HashMap resizes, it creates a larger array (typically double the size) and recalculates the index for every existing key.</li>
+        <li><strong>Immutable Keys:</strong> Keys must be immutable (like strings, numbers, or tuples). If a key changes after being inserted, its hash code changes, making the value impossible to find.</li>
+      </ul>
+      <p><a class="open-link" href="https://byte-sized-algorithms.vercel.app/#/hash-tables/1" target="_blank" rel="noopener noreferrer">Open the full interactive lesson ↗</a></p>
+    </section>
+  </main>
+</body>
+</html>
